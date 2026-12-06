@@ -1,6 +1,6 @@
 # Decoupling AI-Assisted Performance from Independent Learning: A Bayesian and Stochastic Modelling Study
 
-**Author:** Priya  
+**Author:** Duck  
 **Release:** `v1.0.0` (Pre-submission research manuscript and computational reproducibility package; *Scientific Reports* submission candidate)  
 **Software Licence:** MIT Licence (applies to original source code only; third-party empirical datasets are excluded and not redistributed)
 
