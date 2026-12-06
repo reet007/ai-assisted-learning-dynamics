@@ -1,0 +1,34 @@
+# Strictly prevent accidental redistribution of third-party participant data
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/external/*
+
+# Never commit participant-level posterior random-effect archives or logs
+*.nc
+*.pkl
+*.parquet
+*.dta
+*.xlsx
+*.omv
+*.tsv.gz
+
+# Python / build / IDE artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+.env
+*.secret
+*.key
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

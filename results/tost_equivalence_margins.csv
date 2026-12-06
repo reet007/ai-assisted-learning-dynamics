@@ -1,0 +1,5 @@
+equivalence_margin_pp,analysis_status,mundlak_within_est_pp,mundlak_within_se_pp,p_tost_plugin_cluster_t,eiv_disattenuated_est_pp,eiv_disattenuated_se_pp,p_tost_eiv_cluster_t,bayesian_model_d_rope_prob_within_margin,rejected_at_alpha_005_eiv
+1.0,exploratory_post_hoc_sensitivity,-0.031,1.378,0.245,-0.041,1.794,0.2994,0.641,False
+2.0,exploratory_post_hoc_sensitivity,-0.031,1.378,0.0842,-0.041,1.794,0.1439,0.9445,False
+3.0,exploratory_post_hoc_sensitivity,-0.031,1.378,0.0218,-0.041,1.794,0.0573,0.998,False
+5.0,exploratory_post_hoc_sensitivity,-0.031,1.378,0.0009,-0.041,1.794,0.006,1.0,True

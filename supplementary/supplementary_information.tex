@@ -1,0 +1,241 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.0cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\setlength{\parskip}{0.38em}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.14}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\theequation}{S\arabic{equation}}
+
+\input{../manuscript/generated/results_macros.tex}
+
+\title{\textbf{\Large Supplementary Information:\\ Decoupling AI-Assisted Performance from Independent Learning: A Bayesian and Stochastic Modelling Study}}
+\author{\textbf{Priya}\\[0.3em]\small \texttt{[Institutional Affiliation and Email --- Pending Author Confirmation]}}
+\date{}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+
+\section*{S1. Complete Model Specifications, Identifiability Scope, and 16,000-Draw MCMC Diagnostics}
+\addcontentsline{toc}{section}{S1. Complete Model Specifications, Identifiability Scope, and 16,000-Draw MCMC Diagnostics}
+
+\subsection*{S1.1 Structural Taxonomy, Exact Likelihoods, and Parameter Inventory (Models A--F)}
+Models \texttt{A--E} are hierarchical joint psychometric observation models with an item-level latent transformation linking binary Part-2 practice scores $y_{i,j}^{(2)} \in \{0,1\}$ to immediate same-session Part-3 discrete rubric counts $m_{i,j}^{(3)} \in \{0,1,\dots,M_j\}$ ($M_j \in \{6,7,8,9,10,12\}$). Only \texttt{Model F} introduces a linear session trend $\beta_{\text{sess}}(s(j)-1)$ across sessions $s \in \{1,2,3,4\}$ (orthogonalized against session-nested item difficulties $\mathbf{Q}_{\perp,s} \in \mathbb{R}^{48\times 46}$); none of \texttt{Models A--F} are dynamically observed longitudinal filtering models. With logistic link $\sigma(x) = (1+e^{-x})^{-1}$, interior rubric mean $\mu_{\text{int},i,j} = \sigma(\eta_{i,j}^{(3)})$, and Beta--Binomial shape parameters $\alpha_{i,j} = \mu_{\text{int},i,j}\phi_{\text{BB}}$ and $\beta_{i,j} = (1-\mu_{\text{int},i,j})\phi_{\text{BB}}$ ($\phi_{\text{BB}} > 0$, $c_1 = c_0 + \Delta c$, $\Delta c > 0$), the normalized three-regime ordered-hurdle rubric mass function satisfies
+\begin{equation}
+  P(m=0\mid\eta_{i,j}^{(3)}) = \sigma(c_0 - \eta_{i,j}^{(3)}), \qquad P(m=M_j\mid\eta_{i,j}^{(3)}) = \sigma(\eta_{i,j}^{(3)} - c_1),
+\end{equation}
+\begin{equation}
+  P(m\mid\eta_{i,j}^{(3)}) = \big[\sigma(\eta_{i,j}^{(3)} - c_0) - \sigma(\eta_{i,j}^{(3)} - c_1)\big]\binom{M_j-2}{m-1}\frac{\operatorname{B}(m-1+\alpha_{i,j},\;M_j-1-m+\beta_{i,j})}{\operatorname{B}(\alpha_{i,j},\;\beta_{i,j})}, \quad 1 \le m \le M_j - 1.
+\end{equation}
+Under an additive shift $(\delta_0, c_0) \mapsto (\delta_0 + \epsilon, c_0 + \epsilon)$ with $\Delta c$ fixed, boundary probabilities $P(m=0)$ and $P(m=M_j)$ are invariant, whereas $\mathbb{E}[m - 1 \mid 0 < m < M_j] = (M_j - 2)\sigma(\eta_{i,j}^{(3)} + \epsilon)$ is strictly increasing in $\epsilon$ for every $M_j \ge 6$, eliminating that specific one-dimensional additive shift indeterminacy in the pure likelihood ($\operatorname{Corr}(\delta_0, c_0) = +0.258$ across $16,000$ draws of \texttt{Model E}; $\max |1 - \sum_{m=0}^{M_j} P(m\mid\eta)| < 10^{-14}$ in \texttt{float64}). Supplementary Table \ref{tab:s_params} documents every parameter, prior, constraint, active model tier, interpretation, and identifiability boundary.
+
+\begin{table}[h!]
+\centering
+\caption{\textbf{Complete parameter, prior, constraint, model-tier, and identifiability specification across Models A--F (default prior scale).}}
+\label{tab:s_params}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llllll@{}}
+\toprule
+\textbf{Parameter} & \textbf{Prior / Distribution} & \textbf{Support / Constraint} & \textbf{Active in} & \textbf{Substantive interpretation} & \textbf{Identifiability scope \& limitations} \\
+\midrule
+$\mu_0$ & $\mathcal{N}(-0.80, 1.00^2)$ & $\mathbb{R}$ & A--F & Control baseline Part-2 ability intercept & Anchored by $\sum_j b_j^{(2)}=0$; covaries with $\sigma_{\text{class}}$ \\
+$\beta_{\text{gpa}}$ & $\mathcal{N}(0.65, 0.70^2)$ & $\mathbb{R}$ & A--F & Standardized prior GPA slope & Well identified within/across classrooms \\
+$\beta_{\text{miss}}$ & $\mathcal{N}(0.0, 0.50^2)$ & $\mathbb{R}$ & A--F & Missing baseline GPA indicator shift & Sparse ($50/2,899$ sessions missing GPA) \\
+$\beta_{\text{sess}}$ & $\mathcal{N}(0.0, 0.35^2)$ & $\mathbb{R}$ ($0$ in A--E) & F & Linear session trend across $s \in \{1..4\}$ & Requires $\mathbf{Q}_{\perp,s}$ orthogonal to session-nested items \\
+$\zeta_c, \sigma_{\text{class}}$ & $\zeta_c \sim \mathcal{N}(0,\sigma_{\text{class}}^2),\;\sigma_{\text{class}} \sim \mathcal{HN}(0.65)$ & $\sigma_{\text{class}} > 0$ & A--F & Classroom baseline intercept \& SD & Collinear with $\bar{u}_c$ without orthogonal $S_c$ split \\
+$u_i, \sigma_{\text{stu}}$ & $u_i \sim \mathcal{N}(0,\sigma_{\text{stu}}^2),\;\sigma_{\text{stu}} \sim \mathcal{HN}(0.65)$ & $\sigma_{\text{stu}} > 0$ & A--F & Student persistent ability \& SD & Informed by repeated Part-2/Part-3 pairs ($\approx 14$/student) \\
+$r_g, \sigma_{\text{grader}}$ & $r_g \sim \mathcal{N}(0,\sigma_{\text{grader}}^2),\;\sigma_{\text{grader}} \sim \mathcal{HN}(0.30)$ & $\sigma_{\text{grader}} > 0$ & A--F & Grader severity random effect ($G_{\text{gr}}=10$) & Partially confounded with classroom/grade assignment \\
+$\mathbf{b}^{(2)}, \sigma_{b2}$ & $\mathbf{c}_{b2} \sim \mathcal{N}(\mathbf{0},\sigma_{b2}^2\mathbf{I}_{47}),\;\sigma_{b2} \sim \mathcal{HN}(1.00)$ & $\sum_{j=1}^{48} b_j^{(2)} = 0$ & A--F & Part-2 practice item difficulties & Strong-data regime ($n_j \approx 195$); centered Helmert avoids funnel \\
+$\mathbf{b}^{(3)}, \sigma_{b3}$ & $\mathbf{c}_{b3} \sim \mathcal{N}(\mathbf{0},\sigma_{b3}^2\mathbf{I}_{47}),\;\sigma_{b3} \sim \mathcal{HN}(1.00)$ & $\sum_{j=1}^{48} b_j^{(3)} = 0$ & A--F & Part-3 exam item difficulties & In Model F, $\mathbf{c}_{b3} \in \mathbb{R}^{46}$ is also orthogonal to $s(j)-\bar{s}$ \\
+$\gamma_{\text{Base}}, \gamma_{\text{Tutor}}$ & $\mathcal{N}(0, 1.50^2),\;\mathcal{N}(0, 1.75^2)$ & $\mathbb{R}$ ($\gamma_{\text{Ctrl}}=0$) & A--F & Active-chat ($U=1$) Part-2 log-odds boost & Observational $U=1$ stratum in Models B--F \\
+$\gamma_{\text{Base},u0}, \gamma_{\text{Tutor},u0}$ & $\mathcal{N}(0, 1.25^2)$ & $\mathbb{R}$ ($0$ in A) & B--F & Non-chat ($U=0$) treated Part-2 shift & Captures selection among zero-chat treated items \\
+$\gamma_{\text{acc}}$ & $\mathcal{N}(0, 0.875^2)$ & $\mathbb{R}$ ($0$ in A) & B--F & Part-2 slope on centered GPT-4 accuracy $A_j$ & Cross-item observational covariate \\
+$\delta_0$ & $\mathcal{N}(0, 0.80^2)$ & $\mathbb{R}$ & A--F & Control Part-2-to-Part-3 baseline offset & Shift invariance with $c_0$ broken by interior $\mu_{\text{int}}=\sigma(\eta^{(3)})$ \\
+$\tau_{\text{Base}}, \tau_{\text{Tutor}}$ & $\mathcal{N}(0, 0.80^2)$ & $\mathbb{R}$ ($0$ in A,B) & C--F & Direct Part-3 arm shifts (at $q=0$ or $A_j=1$) & Sensitive to cross-teacher vs.\ within-teacher block structure \\
+$\beta_{\text{between}}$ & $\mathcal{N}(0, 0.80^2)$ & $\mathbb{R}$ ($0$ in A--C,E) & D, F & Between-student mean offloading slope ($\bar{q}_i$) & Observational selection association; not causal \\
+$\beta_{\text{within}}$ & $\mathcal{N}(0, 0.80^2)$ & $\mathbb{R}$ ($0$ in A--C,E) & D, F & Within-student offloading deviation slope & Attenuated by weak-supervision error; GH10 EIV applied \\
+$\tilde{\beta}_{\text{err}}, \beta_{\text{err}}$ & $\tilde{\beta}_{\text{err}} \sim \mathcal{N}(0,0.80^2),\;\beta_{\text{err}}=0.999\tanh(\tilde{\beta}_{\text{err}})$ & $\beta_{\text{err}} \in (-0.999,0.999)$ & E, F & Probability-scale $(1-A_j)U\tilde{q}$ transition weight & Observational interaction; $1-A_j$ correlates with item complexity \\
+$c_0, \Delta c$ & $c_0 \sim \mathcal{N}(-0.25,0.85^2),\;\Delta c \sim \operatorname{LogNormal}(0.55,0.45)$ & $c_0 \in \mathbb{R},\;\Delta c > 0$ & A--F & Zero-score ($c_0$) \& full-credit ($c_0+\Delta c$) hurdles & Pooled across items to preserve parsimony \\
+$\phi_{\text{BB}}$ & $\operatorname{LogNormal}(1.45, 0.45)$ & $\phi_{\text{BB}} > 0$ & A--F & Interior Beta--Binomial concentration ($\alpha+\beta$) & Identified from partial-credit dispersion ($1 \le m \le M_j-1$) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection*{S1.2 Orthogonal Reparameterization and 16,000-Draw Float64 MCMC Diagnostics}
+Sampling centered Helmert item difficulties alongside the unit-Jacobian orthogonal classroom--student decomposition $S_c = \zeta_c + \bar{u}_c \sim \mathcal{N}(0, \sigma_{\text{class}}^2 + \sigma_{\text{stu}}^2/n_c)$, $\tilde{\alpha}_c = \mu_0 + \tau_{\text{arm}(c)} + S_c$, and $\tilde{\gamma}_z = \gamma_z - \tau_z$ in \texttt{float64} precision (4 chains $\times$ 2,000 warmup $+$ 4,000 post-warmup $=$ 16,000 draws; target acceptance $0.95$) eliminated all $\hat{R} > 1.01$ diagnostics reported in earlier 2,000-draw drafts while changing every posterior mean across all 139 scalar rows by at most $0.135$ posterior SD units (Supplementary Table \ref{tab:s_mcmc} and Supplementary Fig.\ \ref{fig:figS5}).
+
+\begin{table}[h!]
+\centering
+\caption{\textbf{Unrounded 16,000-draw \texttt{float64} MCMC convergence diagnostics across Models A--F (development cohort, $N=9,364$).}}
+\label{tab:s_mcmc}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lcccccccc@{}}
+\toprule
+\textbf{Model} & \textbf{Chains $\times$ Draws} & \textbf{Divs / Sat.} & \textbf{Max scalar $\hat{R}$ (param)} & \textbf{Max canonical $\hat{R}$ (param)} & \textbf{Min scalar $\text{ESS}_{\text{bulk}}$} & \textbf{Min scalar $\text{ESS}_{\text{tail}}$} & \textbf{Max MCSE (\% SD)} & \textbf{Chain E-BFMI} \\
+\midrule
+\texttt{Model A} & $4 \times 4,000 = 16,000$ & 0 / 0 & $1.00087$ (\texttt{mu\_0}) & $1.00209$ (\texttt{z\_stu[481]}) & $2,634.3$ & $4,433.5$ & $1.95\%$ & $0.740\text{--}0.791$ \\
+\texttt{Model B} & $4 \times 4,000 = 16,000$ & 0 / 0 & $1.00233$ (\texttt{mu\_0}) & $1.00233$ (\texttt{mu\_0}) & $1,755.5$ & $3,173.8$ & $2.39\%$ & $0.716\text{--}0.792$ \\
+\texttt{Model C} & $4 \times 4,000 = 16,000$ & 0 / 0 & $1.00147$ (\texttt{beta\_miss}) & $1.00395$ (\texttt{b\_exam[23]}) & $1,920.2$ & $3,616.5$ & $2.28\%$ & $0.728\text{--}0.798$ \\
+\texttt{Model D} & $4 \times 4,000 = 16,000$ & 0 / 0 & $1.00138$ (\texttt{beta\_miss}) & $1.00238$ (\texttt{b\_exam[21]}) & $2,953.8$ & $4,696.3$ & $1.85\%$ & $0.758\text{--}0.804$ \\
+\texttt{Model E} & $4 \times 4,000 = 16,000$ & 0 / 0 & $1.00377$ (\texttt{mu\_0}) & $1.00699$ (\texttt{z\_grader[9]}) & $1,896.1$ & $2,843.3$ & $2.30\%$ & $0.735\text{--}0.844$ \\
+\texttt{Model F} & $4 \times 4,000 = 16,000$ & 0 / 0 & $1.00148$ (\texttt{mu\_0}) & $1.00181$ (\texttt{zeta\_class[16]}) & $2,204.5$ & $4,693.6$ & $2.14\%$ & $0.766\text{--}0.839$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section*{S2. Complete 12-Stage Reconciliation, Bayesian Teacher Sensitivity, and Quadrature Sweeps}
+\addcontentsline{toc}{section}{S2. Complete 12-Stage Reconciliation, Bayesian Teacher Sensitivity, and Quadrature Sweeps}
+
+Supplementary Table \ref{tab:s_12stage} reports the complete 12-stage econometric decomposition linking the published Bastani et al.\ \cite{bastani2025generative} session-level ITT estimate to our split-cohort specifications, and Supplementary Table \ref{tab:s_teacher} plus Supplementary Fig.\ \ref{fig:figS7} report all 10 Bayesian teacher-block sensitivity models across 35, 37, and 44 classrooms. Supplementary Fig.\ \ref{fig:figS4} documents sequential information-horizon progression (H1--H3; on longitudinal Session-4 forecast H4, $N=500$, marginal ELPD spans $-741.29$ to $-742.04$ with RMSE $0.2706\text{--}0.2709$) alongside our four-dimensional Gauss--Hermite quadrature convergence sweeps ($K_{\text{stu}} \in \{5\dots 35\}$, $K_{\text{cls}} \in \{3\dots 25\}$, $K_q \in \{1\dots 30\}$, and posterior draw counts $S \in \{100\dots 4000\}$).
+
+\begin{table}[h!]
+\centering
+\caption{\textbf{Complete 12-stage econometric and G-computation reconciliation with Bastani et al.\ (2025).}}
+\label{tab:s_12stage}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrcc l@{}}
+\toprule
+\textbf{Stage} & \textbf{Specification / Estimand} & \textbf{$N$ obs} & \textbf{Classes} & \textbf{GPT Base vs.\ Ctrl (pp)} & \textbf{GPT Tutor vs.\ Ctrl (pp)} & \textbf{Mechanism isolated} \\
+\midrule
+S01 & Published \emph{PNAS} session ITT (Teacher+Sess+Grader+Yr FE) & 2,848 & 44 & $-5.44\;[-9.83, -1.04]$ & $-0.43\;[-4.87, +4.00]$ & Exact within-teacher RCT benchmark ($p=0.0197$) \\
+S02 & All non-honors attended sessions + missing-GPA indicator & 2,899 & 44 & $-5.48\;[-9.85, -1.10]$ & $-0.41\;[-4.83, +4.01]$ & Missing-GPA retention ($-0.04$ pp shift) \\
+S03 & Matched 48-item pairs, complete-case (same FEs as S01) & 11,392 & 44 & $-5.44\;[-9.81, -1.06]$ & $-0.43\;[-4.86, +3.99]$ & Session-to-item disaggregation ($0.00$ pp shift) \\
+S04 & All matched pairs + 48 Problem FEs + 18 Teacher FEs & 11,596 & 44 & $-3.60\;[-7.64, +0.44]$ & $-0.10\;[-4.40, +4.21]$ & Fine-grained item FEs + missing-GPA retention \\
+S05 & Equal student-weighted WLS (48 Problem + 18 Teacher FEs) & 11,596 & 44 & $-3.72\;[-7.81, +0.37]$ & $-0.18\;[-4.52, +4.16]$ & Attendance weighting check ($-0.12$ pp shift) \\
+S06 & Drop 18 Teacher FEs (48 Problem + Grader + GPA only) & 11,596 & 44 & $-1.33\;[-5.45, +2.80]$ & $+0.31\;[-4.04, +4.65]$ & Cross-classroom vs.\ within-teacher pooling \\
+S07a & Classroom REML MixedLM \emph{with} 18 Teacher FEs & 11,596 & 44 & $-4.67\;[-10.76, +1.43]$ & $-0.14\;[-4.47, +4.19]$ & Preserves within-teacher contrast under Class RE \\
+S07b & Classroom REML MixedLM \emph{without} Teacher FEs & 11,596 & 44 & $-1.22\;[-5.99, +3.55]$ & $+1.14\;[-3.51, +5.78]$ & Frequentist counterpart to exchangeable Class RE \\
+S08a & Development cohort (35 classes) OLS \emph{with} Teacher FEs & 9,364 & 35 & $-3.77\;[-8.61, +1.07]$ & $-0.22\;[-3.89, +3.45]$ & Within-teacher contrast on development cohort \\
+S08b & Development cohort (35 classes) OLS \emph{without} Teacher FEs & 9,364 & 35 & $-0.20\;[-4.73, +4.33]$ & $+1.53\;[-3.47, +6.53]$ & Holdout split realization without Teacher FEs \\
+S08c & Held-out cohort (9 classes) OLS \emph{without} Teacher FEs & 2,232 & 9 & $-4.31\;[-10.46, +1.84]$ & $+1.00\;[-7.83, +9.83]$ & High-scoring Control classes in held-out split \\
+S11b & Bayesian \texttt{Model E} (16k draws, exchangeable, total contrast) & 9,364 & 35 & $-0.75\;[-7.03, +5.18]$ & $+1.11\;[-4.97, +6.73]$ & Includes AI error $\times$ offloading transition \\
+S11c & Bayesian \texttt{Model E} (16k draws, direct $\tau_{\text{Base}}$ at $q=0$) & 9,364 & 35 & $+0.06\;[-6.38, +6.25]$ & $+1.48\;[-4.51, +7.18]$ & Direct arm intercept when $q=0$ or $A_j=1$ \\
+S12 & Bayesian \texttt{Model D} (16k draws, conditional on $U,\bar{q},q_{\text{within}}$) & 9,364 & 35 & $+1.20\;[-5.19, +7.83]$ & $-0.76\;[-7.41, +5.02]$ & Post-treatment mediator conditioning \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{table}[h!]
+\centering
+\caption{\textbf{Design-aligned Bayesian teacher-block sensitivity suite (4,000 \texttt{float64} post-warmup draws per sensitivity model).}}
+\label{tab:s_teacher}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llrrcccccc@{}}
+\toprule
+\textbf{Model label} & \textbf{Teacher mode} & \textbf{$N$ / Classes} & \textbf{$\sigma_{\text{class}}$} & \textbf{$\sigma_{\text{teacher}}$} & \textbf{GPT Base vs.\ Ctrl (pp)} & \textbf{GPT Tutor vs.\ Ctrl (pp)} & \textbf{Base Gap (pp)} & \textbf{Divs} & \textbf{Max scalar $\hat{R}$} \\
+\midrule
+\texttt{Dev35\_Model\_C\_TeacherFE\_Nested} & Zero-sum FE ($\text{SD}=1.5$) & 9,364 / 35 & $0.334$ & --- & $-4.85\;[-11.04, +1.54]$ & $-0.66\;[-6.04, +5.28]$ & $+20.11$ & 0 & $1.0083$ \\
+\texttt{Dev35\_Model\_C\_TeacherRE\_Nested} & Nested Teacher RE & 9,364 / 35 & $0.323$ & $0.277$ & $-2.59\;[-7.79, +3.04]$ & $+0.28\;[-4.65, +5.40]$ & $+20.14$ & 0 & $1.0043$ \\
+\texttt{Full44\_Model\_C\_Exchangeable} & None (exchangeable) & 11,596 / 44 & $0.382$ & --- & $-1.10\;[-6.57, +4.12]$ & $+0.11\;[-4.48, +5.15]$ & $+22.36$ & 0 & $1.0074$ \\
+\texttt{Full44\_Model\_C\_TeacherFE\_Nested} & Zero-sum FE ($\text{SD}=1.5$) & 11,596 / 44 & $0.324$ & --- & $-4.73\;[-10.34, +1.50]$ & $-0.90\;[-5.87, +4.00]$ & $+22.30$ & 0 & $1.0060$ \\
+\texttt{Full44\_Model\_C\_TeacherFE\_Diffuse3} & Zero-sum FE ($\text{SD}=3.0$) & 11,596 / 44 & $0.332$ & --- & $-4.88\;[-11.77, +1.17]$ & $-0.84\;[-5.84, +4.21]$ & $+22.29$ & 0 & $1.0121$ \\
+\texttt{Full44\_Model\_C\_TeacherRE\_Nested} & Nested Teacher RE & 11,596 / 44 & $0.315$ & $0.225$ & $-2.91\;[-8.18, +2.16]$ & $-0.40\;[-4.96, +4.34]$ & $+22.35$ & 0 & $1.0039$ \\
+\texttt{MultiBlock37\_Model\_C\_TeacherRandSlopes} & Teacher RE + Rand.\ Slopes & 9,944 / 37 & $0.422$ & $0.383$ & $-4.66\;[-13.86, +6.05]$ & $-0.13\;[-8.13, +7.77]$ & $+24.66$ & 53 & $1.0096$ \\
+\texttt{Dev35\_Model\_E\_TeacherFE\_Nested} & Zero-sum FE ($\text{SD}=1.5$) & 9,364 / 35 & $0.338$ & --- & $-4.78\;[-10.78, +1.61]$ & $-0.54\;[-6.33, +4.83]$ & $+20.09$ & 0 & $1.0071$ \\
+\texttt{Dev35\_Model\_E\_TeacherRE\_Nested} & Nested Teacher RE & 9,364 / 35 & $0.335$ & $0.268$ & $-2.55\;[-8.34, +3.34]$ & $+0.45\;[-4.89, +6.57]$ & $+20.10$ & 0 & $1.0109$ \\
+\texttt{Full44\_Model\_E\_TeacherRE\_Nested} & Nested Teacher RE & 11,596 / 44 & $0.318$ & $0.232$ & $-3.12\;[-8.07, +1.81]$ & $-0.38\;[-4.84, +4.15]$ & $+22.37$ & 0 & $1.0062$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\section*{S3. Exact Jacobi Feller Boundary Classification, Chang--Cooper Positivity, and Scenarios}
+\addcontentsline{toc}{section}{S3. Exact Jacobi Feller Boundary Classification, Chang--Cooper Positivity, and Scenarios}
+
+For the bounded Jacobi diffusion $dK_t = [a(1-K_t)-bK_t]\,dt + \sigma\sqrt{K_t(1-K_t)}\,dW_t$ on $[0,1]$ ($a,b \ge 0$, $\sigma > 0$), Feller's scale derivative is $s(x) \propto x^{-2a/\sigma^2}(1-x)^{-2b/\sigma^2}$ and speed density is $m(x) \propto x^{2a/\sigma^2 - 1}(1-x)^{2b/\sigma^2 - 1}$ \cite{karlin1981second}. Consequently:
+\begin{enumerate}
+  \item \textbf{True Feller entrance (non-attainable) boundaries hold if and only if $2a \ge \sigma^2$ and $2b \ge \sigma^2$} (squared Bessel dimension $\delta_0 = 4a/\sigma^2 \ge 2$), including critical equality $2a = \sigma^2$ where $s(x) \propto x^{-1}$ still diverges logarithmically near $0$.
+  \item \textbf{Sub-entrance positive-angular-drift regime ($\sigma^2/4 < a < \sigma^2/2$, i.e., $0.5 < 2a/\sigma^2 < 1$):} Under the Lamperti angle $Z_t = 2\arcsin(\sqrt{K_t}) \in (0,\pi)$, the angular It\^o drift coefficient $c_0 = a - \sigma^2/4$ is strictly positive, keeping discrete implicit Newton iterates inside $(0,\pi)$; nevertheless, $\int_0^\epsilon s(x)\,dx < \infty$ so the boundary is \emph{Feller regular attainable} ($\mathbb{P}(\tau_0 < \infty) > 0$). Testing unreflected implicit-Lamperti at $(a,b,\sigma)=(0.08,0.08,0.50)$ ($c_0 = +0.0175 > 0$, $2a/\sigma^2 = 0.64 < 1$, $\Delta t = 0.05$) distorts near-boundary mass and rejects stationary $\operatorname{Beta}(0.64,0.64)$ ($p_{\text{KS}} = 0.0097$), whereas strict entrance ($2a/\sigma^2 = 2.8$, $p_{\text{KS}} = 0.538$, strong $L_2$ order $1.0107$) and critical equality ($2a/\sigma^2 = 1.0$, $p_{\text{KS}} = 0.795$, strong $L_1$ order $1.0077$) pass cleanly. Our implicit-Lamperti Newton solver therefore enforces $2a \ge \sigma^2$ and $2b \ge \sigma^2$ explicitly, paired with absorbing exit handling when $a=0$ or $b=0$ ($26.57\%$ absorbed at $K=0$ for $a=0, b=0.25, \sigma=0.50, t=2.0$; $\hat{m}_1 = 0.2136$ vs.\ exact $0.2123$).
+  \item \textbf{Unconditionally positivity-preserving Chang--Cooper Fokker--Planck solver:} Replacing Crank--Nicolson time-stepping (which is $A$-stable but not $L$-stable at sharp boundary gradients) with implicit backward-Euler + Chang--Cooper exponential flux weighting \cite{chang1970practical} forms a strictly diagonally dominant $M$-matrix, guaranteeing strict interior positivity ($\min_j p_j \in [1.26\times 10^{-4}, 0.373] > 0$) and machine-precision mass conservation ($|1 - \sum_j p_j\Delta x| < 4.8\times 10^{-13}$) across all four Feller entrance and regular reflecting regimes (Supplementary Fig.\ \ref{fig:figS1}).
+\end{enumerate}
+Supplementary Fig.\ \ref{fig:figS2} demonstrates local-only correspondence between discrete log-odds increments and affine Jacobi drift, and Supplementary Fig.\ \ref{fig:figS6} illustrates exploratory continuous-time Jacobi sensitivity curves under valid entrance parameters.
+
+\section*{S4. Condition-Reconciled External Dataset Reanalyses}
+\addcontentsline{toc}{section}{S4. Condition-Reconciled External Dataset Reanalyses}
+
+Supplementary Fig.\ \ref{fig:figS3} summarizes our participant-clustered reanalyses across Heshmati \cite{heshmati2026genai} ($n=34$ in Exp 1; $n=45$ in Exp 2), Kestin et al.\ \cite{kestin2025aitutoring} ($N=316$ sessions across $n=194$ students; $122$ complete crossover students), ProgFeed \cite{umass2026progfeed} ($17,385$ submissions across $215$ total students; $1,415$ withdrawal unit-test trajectories across $386$ student--lab pairs and $205$ unique students on labs 10--11), and FLoRA \cite{li2026multimodal} ($117$ total participants across four conditions: $31$ Control, $29$ GPT-4 AI, $29$ rule-based scaffolding, and $28$ human-educator chat; strict GPT-4 AI arm $n=\FLoRAGPTFourN{}$ post-AI source-verification slope \FLoRAGPTFourSlopePP{} pp \FLoRAGPTFourCI{}, $p=\FLoRAGPTFourP{}$, vs.\ human-educator chat $n=26$ slope $+12.62$ pp $[-36.48, +61.72]$, $p=0.600$).
+
+\clearpage
+\section*{S5. Supplementary Figures S1--S7}
+\addcontentsline{toc}{section}{S5. Supplementary Figures S1--S7}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../figures/supplementary/figS1_jacobi_solver_validation.pdf}
+  \caption{\textbf{Validation of Feller entrance strong convergence ($2a \ge \sigma^2$) and Chang--Cooper Fokker--Planck strict positivity.} \textbf{a}, Strong $L_1$/$L_2$ pathwise convergence order ($\approx 1.01$) of the implicit-Lamperti Newton solver across strict ($2a/\sigma^2 = 2.8$) and critical ($2a/\sigma^2 = 1.0$) Feller entrance regimes. \textbf{b}, Unconditional interior density positivity ($\min_j p_j > 0$) and stationary $\operatorname{Beta}(2a/\sigma^2, 2b/\sigma^2)$ alignment of the implicit backward-Euler Chang--Cooper Fokker--Planck discretization.}
+  \label{fig:figS1}
+\end{figure}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.76\textwidth]{../figures/supplementary/figS2_discrete_logit_vs_jacobi_drift.pdf}
+  \caption{\textbf{Local versus global correspondence between discrete log-odds shifts and affine Jacobi drift.}}
+  \label{fig:figS2}
+\end{figure}
+
+\clearpage
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.96\textwidth]{../figures/supplementary/figS3_external_datasets_reanalysis.pdf}
+  \caption{\textbf{Condition-reconciled, participant-clustered reanalyses of external delayed-retention, crossover, withdrawal, and interface-log datasets.}}
+  \label{fig:figS3}
+\end{figure}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../figures/supplementary/figS4_horizons_and_cluster_elpd.pdf}
+  \caption{\textbf{Sequential information-horizon evaluation and four-dimensional Gauss--Hermite quadrature convergence.} \textbf{a}, Held-out marginal pointwise ELPD across horizons H1, H2, and H3 ($N=2,232$). \textbf{b}, Per-observation marginal ELPD quadrature error across student ($K_{\text{stu}}$), classroom ($K_{\text{cls}}$), and offloading ($K_q$) Gauss--Hermite grids relative to dense reference benchmarks.}
+  \label{fig:figS4}
+\end{figure}
+
+\clearpage
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../figures/supplementary/figS5_unrounded_mcmc_diagnostics.pdf}
+  \caption{\textbf{Production 16,000-draw \texttt{float64} MCMC diagnostics.} \textbf{a--c}, Four-chain post-warmup traces, uniform pooled rank histograms, and lag-$0..20$ sample autocorrelations for key structural and variance parameters of \texttt{Model E}. \textbf{d--e}, Unrounded maximum scalar and canonical-coordinate split-$\hat{R}$ ($\le 1.0070$ everywhere) and minimum scalar $\text{ESS}_{\text{bulk}}$ across \texttt{Models A--F}.}
+  \label{fig:figS5}
+\end{figure}
+
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.76\textwidth]{../figures/supplementary/figS6_hypothetical_jacobi_scenarios.pdf}
+  \caption{\textbf{Exploratory continuous-time Jacobi sensitivity scenarios ($b$ and $\sigma$ unidentified from single-session exams).}}
+  \label{fig:figS6}
+\end{figure}
+
+\clearpage
+\begin{figure}[h!]
+  \centering
+  \includegraphics[width=0.95\textwidth]{../figures/supplementary/figS7_teacher_sensitivity_forest.pdf}
+  \caption{\textbf{Complete Bayesian teacher-block sensitivity forest plot across 35, 37, and 44 classrooms.}}
+  \label{fig:figS7}
+\end{figure}
+
+\clearpage
+\bibliographystyle{unsrtnat}
+\bibliography{../manuscript/references}
+
+\end{document}

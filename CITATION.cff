@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "Decoupling AI-Assisted Performance from Independent Learning: A Bayesian and Stochastic Modelling Study"
+message: "If you use this software or reproducibility package, please cite the accompanying manuscript and software release."
+type: software
+version: "1.0.0"
+date-released: "2026-12-06"
+license: MIT
+authors:
+  - name: "Priya"
+keywords:
+  - generative artificial intelligence
+  - educational measurement
+  - cognitive offloading
+  - hierarchical Bayesian modelling
+  - item response theory
+  - Jacobi diffusion
+  - Monte Carlo simulation
+abstract: >-
+  Research manuscript and computational reproducibility package implementing
+  hierarchical Bayesian joint psychometric observation models, ordered-hurdle discrete
+  rubric likelihoods, correlated random-effects conversational offloading proxy
+  decompositions, entrance-domain implicit-Lamperti Jacobi SDE solvers, and
+  two-stage nested Monte Carlo variance estimation for AI-assisted learning.

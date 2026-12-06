@@ -1,0 +1,58 @@
+MIT License (Original Software Code Only)
+
+Copyright (c) 2026 Priya
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+===============================================================================
+THIRD-PARTY DATASET & UPSTREAM REPLICATION ATTRIBUTION NOTICE
+===============================================================================
+This MIT software licence applies EXCLUSIVELY to the original source code,
+mathematical implementations, synthetic test fixtures, and scripts authored for
+this repository (`ai-assisted-learning-dynamics`).
+
+It does NOT apply to any third-party experimental datasets analyzed in the
+accompanying study, NONE of which are redistributed in this repository:
+
+1. Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakci, O., & Mariman, R.
+   (2025). Generative AI without guardrails can harm learning: Evidence from
+   high school mathematics. Proceedings of the National Academy of Sciences,
+   122(26), e2422633122. https://doi.org/10.1073/pnas.2422633122
+   Upstream repository: https://github.com/obastani/GenAICanHarmLearning
+   Note: Whereas the published PNAS article carries CC BY-NC-ND 4.0, the
+   upstream GitHub repository specifies no open redistribution licence. Users
+   must obtain raw files directly from the upstream custodians.
+
+2. Kestin, G., Miller, K., Klales, A., Milbourne, T., & Ponti, G. (2025).
+   AI tutoring outperforms in-class active learning. Scientific Reports,
+   15(1), 17458 (Article: CC BY 4.0; Repo: https://github.com/HarvardAItutor/Study-Data-v4).
+   https://doi.org/10.1038/s41598-025-97652-6
+
+3. UMass Machine Learning for Education Lab (2026). ProgFeed Dataset —
+   LLM-generated Feedback in Introductory Programming (CS110).
+   https://github.com/umass-ml4ed/progFeed-dataset-public (CC BY 4.0).
+
+4. Heshmati, H. (2026). Using Generative AI to Answer Practice Questions
+   Impairs Long Term Retention. Zenodo dataset (CC BY 4.0).
+   https://doi.org/10.5281/zenodo.23749606
+
+5. Li, X., Tang, L., Xia, M., Li, Z., Gasevic, D., & Fan, Y. (2026).
+   A Multimodal Dataset of Academic Writing Under Generative AI, Human-teacher
+   and Rule-based Analytics Support. Figshare dataset (CC BY 4.0).
+   https://doi.org/10.6084/m9.figshare.33112322.v1

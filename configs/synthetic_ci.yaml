@@ -1,0 +1,16 @@
+# Synthetic Continuous-Integration Configuration (Requires Zero Restricted Data)
+seed: 20261205
+synthetic_cohort:
+  n_classrooms_per_arm: 4
+  students_per_classroom: 10
+  n_items: 12
+  rubric_denominators: [6, 8, 10, 12]
+mcmc:
+  num_chains: 2
+  num_warmup: 60
+  num_samples: 60
+simulation:
+  outer_draws: 30
+  inner_trajectories: 25
+  jacobi_steps: 32
+output_dir: "figures/smoke_test"

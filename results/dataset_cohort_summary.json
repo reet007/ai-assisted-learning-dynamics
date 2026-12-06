@@ -1,0 +1,234 @@
+{
+  "pnas_raw_full_cohort": {
+    "n_classes_total": 50,
+    "n_students_total": 943,
+    "n_student_sessions_total": 3255,
+    "n_teachers_total": 19,
+    "n_graders_total": 11,
+    "n_part2_rows_total": 15423,
+    "n_part3_rows_total": 13020,
+    "n_honors_classes": 6,
+    "n_honors_students": 104,
+    "n_honors_sessions": 356
+  },
+  "pnas_non_honors_analytic_cohort": {
+    "n_classes": 44,
+    "n_students": 839,
+    "n_teachers": 18,
+    "n_graders": 10,
+    "n_student_sessions_all": 2899,
+    "n_student_sessions_missing_gpa": 50,
+    "n_student_sessions_missing_grader": 1,
+    "n_student_sessions_itt_complete_case": 2848,
+    "n_student_sessions_itt_unique_students": 825,
+    "n_student_sessions_compliant_complete_case": 2805,
+    "n_part2_problems_total": 57,
+    "n_part2_problems_mapped": 48,
+    "n_part2_problems_unmapped": 9,
+    "n_part3_problems_total": 48,
+    "n_part2_rows_non_honors": 13727,
+    "n_part2_rows_mapped": 11596,
+    "n_part2_rows_unmapped": 2131,
+    "n_part3_rows_non_honors": 11596,
+    "n_paired_items_complete_case": 11392,
+    "arm_breakdown": {
+      "control": {
+        "n_classes": 17,
+        "n_students": 320,
+        "n_student_sessions": 1076,
+        "n_itt_complete_sessions": 1062
+      },
+      "vanilla": {
+        "n_classes": 13,
+        "n_students": 242,
+        "n_student_sessions": 838,
+        "n_itt_complete_sessions": 824
+      },
+      "augmented": {
+        "n_classes": 14,
+        "n_students": 277,
+        "n_student_sessions": 985,
+        "n_itt_complete_sessions": 962
+      }
+    },
+    "part2_score_unique_values": [
+      0,
+      1
+    ],
+    "part3_rubric_denominators_item_counts": {
+      "6": 4,
+      "7": 4,
+      "8": 13,
+      "9": 3,
+      "10": 21,
+      "12": 3
+    }
+  },
+  "treated_pairs_reconciliation": {
+    "n_treated_paired_items_all": 7292,
+    "n_active_ai_items_all": 5740,
+    "n_zero_chat_treated_items_all": 1552,
+    "zero_chat_mechanisms": {
+      "noncompliant_laptop_late": 92,
+      "zero_session_ai_engagement": 0,
+      "selective_item_skip_within_active_session": 1168
+    },
+    "complete_case_gpa_and_grader_treated_pairs": {
+      "n_treated_cc": 7144,
+      "n_active_ai_cc": 5630,
+      "n_zero_chat_cc": 1514
+    },
+    "complete_case_gpa_only_treated_pairs": {
+      "n_treated_gpa_cc": 7148,
+      "n_active_ai_gpa_cc": 5634,
+      "n_zero_chat_gpa_cc": 1514
+    },
+    "discrepancy_root_cause_note": "Full non-honors treated pairs = 7,292 (5,740 active AI + 1,552 zero-chat). When restricting to non-missing gpa_prev (N=11,396 paired items), treated pairs = 7,156 (5,643 active AI + 1,513 zero-chat). Earlier draft prose erroneously mixed 967 (an unverified sum) instead of 839 non-honors / 943 raw students, and misquoted 5,693/1,463."
+  },
+  "chat_corpus_reconciliation": {
+    "n_total_csv_rows": 64486,
+    "role_counts": {
+      "assistant": 28731,
+      "user": 28666,
+      "system": 7089
+    },
+    "n_unique_conversation_threads": 7089,
+    "n_unique_chat_students": 518,
+    "n_total_treated_non_honors_students": 519,
+    "thread_allocation": {
+      "mapped_48_attended_threads": 5900,
+      "mapped_48_unique_student_item_pairs": 5740,
+      "mapped_48_multi_thread_reopens": 160,
+      "unmapped_9_practice_attended_threads": 1039,
+      "outside_graded_sheet_threads": 150
+    }
+  },
+  "partitions": {
+    "train_calib": {
+      "n_classes": 28,
+      "n_students": 545,
+      "n_student_sessions": 1873,
+      "n_paired_items": 7492,
+      "n_treated_items": 4700,
+      "n_active_ai_items": 3693,
+      "n_zero_chat_treated_items": 1007,
+      "classes_by_arm": {
+        "augmented": 9,
+        "control": 11,
+        "vanilla": 8
+      },
+      "students_by_arm": {
+        "augmented": 168,
+        "control": 211,
+        "vanilla": 166
+      },
+      "items_by_arm": {
+        "augmented": 2408,
+        "control": 2792,
+        "vanilla": 2292
+      }
+    },
+    "val_select": {
+      "n_classes": 7,
+      "n_students": 134,
+      "n_student_sessions": 468,
+      "n_paired_items": 1872,
+      "n_treated_items": 1108,
+      "n_active_ai_items": 838,
+      "n_zero_chat_treated_items": 270,
+      "classes_by_arm": {
+        "augmented": 2,
+        "control": 3,
+        "vanilla": 2
+      },
+      "students_by_arm": {
+        "augmented": 45,
+        "control": 55,
+        "vanilla": 34
+      },
+      "items_by_arm": {
+        "augmented": 620,
+        "control": 764,
+        "vanilla": 488
+      }
+    },
+    "dev_pool_total": {
+      "n_classes": 35,
+      "n_students": 679,
+      "n_student_sessions": 2341,
+      "n_paired_items": 9364,
+      "n_treated_items": 5808,
+      "n_active_ai_items": 4531,
+      "n_zero_chat_treated_items": 1277,
+      "classes_by_arm": {
+        "augmented": 11,
+        "control": 14,
+        "vanilla": 10
+      },
+      "students_by_arm": {
+        "augmented": 213,
+        "control": 266,
+        "vanilla": 200
+      },
+      "items_by_arm": {
+        "augmented": 3028,
+        "control": 3556,
+        "vanilla": 2780
+      }
+    },
+    "locked_test": {
+      "n_classes": 9,
+      "n_students": 160,
+      "n_student_sessions": 558,
+      "n_paired_items": 2232,
+      "n_treated_items": 1484,
+      "n_active_ai_items": 1209,
+      "n_zero_chat_treated_items": 275,
+      "classes_by_arm": {
+        "augmented": 3,
+        "control": 3,
+        "vanilla": 3
+      },
+      "students_by_arm": {
+        "augmented": 64,
+        "control": 54,
+        "vanilla": 42
+      },
+      "items_by_arm": {
+        "augmented": 912,
+        "control": 748,
+        "vanilla": 572
+      }
+    },
+    "non_honors_total": {
+      "n_classes": 44,
+      "n_students": 839,
+      "n_student_sessions": 2899,
+      "n_paired_items": 11596,
+      "n_treated_items": 7292,
+      "n_active_ai_items": 5740,
+      "n_zero_chat_treated_items": 1552,
+      "classes_by_arm": {
+        "augmented": 14,
+        "control": 17,
+        "vanilla": 13
+      },
+      "students_by_arm": {
+        "augmented": 277,
+        "control": 320,
+        "vanilla": 242
+      },
+      "items_by_arm": {
+        "augmented": 3940,
+        "control": 4304,
+        "vanilla": 3352
+      }
+    }
+  },
+  "experimental_session_protocol": {
+    "total_class_period_minutes": 90,
+    "part1_teacher_topic_review_minutes": 15,
+    "part2_assisted_practice_description": "4 problems (Session 1) or 5 problems (Sessions 2-4), binary {0,1} grading; teachers briefly showed final answers after collecting Part-2 sheets",
+    "part3_unaided_closed_book_exam_description": "4 isomorphic open-ended problems per session (~25-30 min), discrete partial-credit rubrics M_j in {6,7,8,9,10,12}, laptops and notes removed"
+  }
+}

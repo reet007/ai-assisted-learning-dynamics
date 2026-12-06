@@ -1,0 +1,11 @@
+spec_name,n_obs,n_clusters,between_pp,between_se_pp,between_ci95_low_pp,between_ci95_high_pp,within_pp,within_se_pp,within_ci95_low_pp,within_ci95_high_pp,within_p_value
+M1_Baseline_Mundlak_ActiveChats,4531,21,-8.305,3.073,-14.329,-2.282,-0.031,1.378,-2.731,2.669,0.9819751629725632
+M2_Plus_10_Student_Study_Tutoring_ChatGPT_Confounders,4531,21,-8.713,3.185,-14.956,-2.47,0.018,1.384,-2.693,2.73,0.9894290667142077
+M3_Plus_Teacher_Fixed_Effects,4531,21,-10.05,2.898,-15.731,-4.369,0.03,1.353,-2.622,2.682,0.9822681147659734
+M4_Strategy_Switching_Students_Only_RangeGe050,3965,21,-9.495,3.721,-16.788,-2.201,-0.067,1.412,-2.835,2.702,0.9623262474966802
+M5_IPW_Selection_Adjusted_ActiveChats,4531,21,-8.23,3.07,-14.247,-2.213,0.181,1.338,-2.442,2.804,0.8923967721990613
+M6_All_Treated_Items_Controlling_Usage_Selection,5808,21,-9.239,3.79,-16.667,-1.81,-0.546,1.161,-2.822,1.73,0.638142056303892
+M7_AltProxy_Deterministic_Bilingual_Rule,4531,21,-13.896,4.446,-22.61,-5.182,-0.002,2.219,-4.351,4.347,0.9993141666912453
+M8_AltProxy_Reduced_Indicator_EM_NoOverlap,4531,21,-5.517,3.341,-12.066,1.031,0.742,1.459,-2.118,3.601,0.6112116606279734
+M9_AltProxy_Binary_FirstTurn_DirectRequest,4531,21,-1.477,3.486,-8.309,5.356,-1.917,1.902,-5.645,1.812,0.3136744687989391
+M10_AltProxy_Problem_Stem_Token_Containment,4531,21,0.281,3.044,-5.684,6.247,2.539,2.303,-1.975,7.053,0.270264136843655

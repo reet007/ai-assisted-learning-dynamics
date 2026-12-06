@@ -1,0 +1,33 @@
+# Production Empirical Calibration & Evaluation Configuration
+# Requires local staging of authorized upstream datasets per data/README.md
+seed: 20261205
+partitions:
+  n_total_non_honors_classes: 44
+  n_train_calib_classes: 28
+  n_val_select_classes: 7
+  n_heldout_eval_classes: 9
+  allow_heldout_evaluation: false
+bayesian_inference:
+  models: ["Model_A", "Model_B", "Model_C", "Model_D", "Model_E", "Model_F"]
+  float64_precision: true
+  parameterization: "centered_helmert_and_orthogonal_classroom_student_split"
+  part2_likelihood: "Bernoulli"
+  part3_likelihood: "L2_ordered_hurdle_rubric"
+  gauss_hermite_measurement_nodes: 10
+  gauss_hermite_student_eval_nodes: 15
+  gauss_hermite_classroom_eval_nodes: 5
+  num_chains: 4
+  num_warmup: 2000
+  num_samples: 4000
+  total_posterior_draws: 16000
+  target_accept_prob: 0.95
+teacher_sensitivity:
+  modes: ["fixed_zero_sum", "random_nested"]
+  num_chains: 4
+  num_warmup: 1000
+  num_samples: 1000
+nested_monte_carlo:
+  outer_chains: 4
+  outer_draws_per_chain: 500
+  inner_crn_trajectories: 200
+  repeatability_seeds: [20261205, 20261206, 20261207, 20261208, 20261209]
